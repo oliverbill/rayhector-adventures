@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>RayHector Adventures</title>
+<style>
+  /* position:fixed no html/body é o que segura o Safari do iOS: sem isso a
+     página balança (rubber-band) a cada toque e a barra de endereço entra e
+     sai no meio do jogo. touch-action/user-select matam o zoom por duplo
+     toque e a lupa de seleção de texto sobre o canvas. */
+  html, body {
+    margin: 0; padding: 0;
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    background: #120a1e; overflow: hidden; overscroll-behavior: none;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    touch-action: none;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #wrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  canvas {
+    display: block; background: #1a0f2e;
+    box-shadow: 0 0 60px rgba(255, 150, 40, 0.15);
+    image-rendering: auto;
+    touch-action: none;
+  }
+  /* Campo escondido do popup de senha do "Pular Fase" (ver engine.js/touch.js):
+     um canvas não pega foco do teclado do iOS sozinho, só um <input> de
+     verdade abre o teclado do sistema quando um toque genuíno cai nele.
+     Fica com opacity 0 e pointer-events 'none' o tempo todo, exceto durante
+     o estado 'pularSenha' (ligado pelo engine.setState, que também ajusta
+     left/top/width/height em cima do popup visível a cada vez que abre). */
+  #pularSenhaInput {
+    position: fixed; left: 0; top: 0; width: 0; height: 0;
+    margin: 0; padding: 0; border: none; background: transparent; opacity: 0;
+    pointer-events: none; z-index: 5;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="960" height="540"></canvas>
+  <input id="pularSenhaInput" type="text" maxlength="11" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" tabindex="-1">
+</div>
+<script src="assets.js"></script>
+<script src="audio.js"></script>
+<script src="levelkit.js"></script>
+<script src="forest.js"></script>
+<script src="level1.js"></script>
+<script src="level2.js"></script>
+<script src="level3.js"></script>
+<script src="obstacles.js"></script>
+<script src="player.js"></script>
+<script src="companion.js"></script>
+<script src="crazykalimba.js"></script>
+<script src="enemies.js"></script>
+<script src="boss-mugly.js"></script>
+<script src="map.js"></script>
+<script src="engine.js"></script>
+<script src="touch.js"></script>
+</body>
+</html>
