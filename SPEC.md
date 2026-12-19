@@ -149,7 +149,7 @@ Elenco por fase (mesma duração, densidade crescente):
 
 Registra `FG.enemies.registerBoss('mugly', ...)`.
 Visual: `assets/mugly.jpg` — dinossauro amarelo gordo, chifres vermelhos, boca roxa, garras vermelhas, pintas na barriga. Canvas, sem sprite obrigatório.
-Contrato comum dos chefões do rayhector: 8 HP, 4 ataques com telegraph ≥0.85s, estado `exposto` ~2.6s com ponto fraco ~150px do chão, nada machuca na janela, `forceExpose`, `takeHit`, morte ~2.5s → `setState('victory')`.
+Contrato comum dos chefões do rayhector, afrouxado: 6 HP, 4 ataques com telegraph ≥1.1s, estado `exposto` ~3.2s com ponto fraco ~150px do chão, dano de contato 1, nada machuca na janela, `forceExpose`, `takeHit`, morte ~2.5s → `setState('victory')`. Kalimba recarrega a cada 18s.
 Ataques temáticos: investida, cusparada roxa, salto com tremor, chuva de dentes/espinhos vermelhos.
 
 ### Crazy Kalimba (`crazykalimba.js` → `FG.kalimba`)
@@ -157,7 +157,7 @@ Ataques temáticos: investida, cusparada roxa, salto com tremor, chuva de dentes
 Cópia do contrato de `babachops.js` do rayhector (`/Users/william/vscode-projects/rayhector/babachops.js`):
 - `disponivel()` só com `bossId==='mugly'` e boss started && !dead
 - `podeComandar()`, `command()`, `reset`, `update`, `draw`
-- mode `fora|entra|soca|sai`, REST_MAX 30, um `takeHit`
+- mode `fora|entra|soca|sai`, REST_MAX 18, um `takeHit`
 - Visual: `assets/kalimba.jpg` — corpo partido azul/vermelho, kalimba de palhetas de madeira NA CABEÇA, bracinhos, voa e dá um soco.
 - Engine chama `FG.kalimba.update/draw` e `command()` na borda do `baba` (tecla B).
 - touch.js: o botão `baba` consulta `FG.kalimba.disponivel/podeComandar/restTimer`.

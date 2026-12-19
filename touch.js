@@ -58,7 +58,7 @@ window.FG = window.FG || {};
     { id: 'companion', action: 'companion', x: 872, y: 284, r: 40, hit: 56, tipo: 'murph' },
     // chamada da Crazy Kalimba (soco no Mugly): só existe — para o dedo e
     // para o desenho — durante a luta (FG.kalimba.disponivel, com fallback
-    // FG.babachops se o módulo aliasar o contrato antigo). Na recarga (30s)
+    // FG.babachops se o módulo aliasar o contrato antigo). Na recarga (18s)
     // ganha o arco esvaziando. Ação continua 'baba' (tecla B).
     { id: 'baba', action: 'baba', x: 872, y: 284, r: 40, hit: 56, tipo: 'baba' },
     // chamada do Allister Gator (soco na chefã da fase 2): mesmo contrato e

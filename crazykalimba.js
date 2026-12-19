@@ -2,7 +2,7 @@
 // FG.kalimba: a Crazy Kalimba, corpo partido azul/vermelho com palhetas
 // de madeira na cabeça. Ajudante exclusivo da luta contra o Mugly.
 // Contrato idêntico ao Baba Chops: entra voando, dá um soco (takeHit) e
-// sai. Recarga de 30s. Sem referência a outros módulos FG no load.
+// sai. Recarga de 18s. Sem referência a outros módulos FG no load.
 window.FG = window.FG || {};
 
 (function () {
@@ -41,7 +41,7 @@ window.FG = window.FG || {};
     hoverY: 0,
     socou: false,
     restTimer: 0,
-    REST_MAX: 30,
+    REST_MAX: 18,
 
     disponivel: function () {
       if (!FG.level || FG.level.bossId !== 'mugly') return false;

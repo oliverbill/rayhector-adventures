@@ -1,9 +1,9 @@
 // RayHector Adventures — boss-mugly.js
 // Chefão da Colina do Zumbi: MUGLY, o dinossauro amarelo gordinho de
 // chifres vermelhos, sorriso roxo e garras vermelhas. Canvas puro, sem
-// sprite. Máquina de estados no molde dos chefões do RayHector: 8 HP,
-// 4 ataques com telegraph ≥0.85s, janela `exposto` ~2.6s, forceExpose,
-// takeHit, morte de 2.5s → victory. No load só se registra em FG.enemies.
+// sprite. Máquina de estados no molde dos chefões do RayHector, afrouxada:
+// 6 HP, 4 ataques com telegraph ≥1.1s, janela `exposto` ~3.2s, forceExpose,
+// takeHit, dano de contato 1, morte de 2.5s → victory. No load só se registra em FG.enemies.
 window.FG = window.FG || {};
 
 (function () {
@@ -79,8 +79,8 @@ window.FG = window.FG || {};
     started: false,
     active: false,
     dead: false,
-    hp: 8,
-    maxHp: 8,
+    hp: 6,
+    maxHp: 6,
 
     homeX: 0,
     x: 0,
@@ -162,7 +162,7 @@ window.FG = window.FG || {};
       waves[1].active = false;
     },
 
-    isPhase2: function () { return this.hp <= 3; },
+    isPhase2: function () { return this.hp <= 2; },
 
     expose: function (dur) {
       this.state = 'exposto';
@@ -186,7 +186,7 @@ window.FG = window.FG || {};
         this.timer = 0;
       } else {
         this.state = 'idle';
-        this.timer = this.isPhase2() ? 1.0 : 1.4;
+        this.timer = this.isPhase2() ? 1.2 : 1.6;
         this.safe = 0.6;
       }
     },
@@ -195,8 +195,8 @@ window.FG = window.FG || {};
       if (!this.started || this.dead) return false;
       if (this.state === 'exposto' || this.state === 'dying' ||
           this.state === 'intro' || this.state === 'dormant') return false;
-      this.expose(2.2);
-      this.tickle = 2.2;
+      this.expose(2.8);
+      this.tickle = 2.8;
       FG.audio.sfx('bossHit');
       return true;
     },
@@ -260,7 +260,7 @@ window.FG = window.FG || {};
       }
 
       var p2 = this.isPhase2();
-      var speedMul = p2 ? 0.85 : 1;
+      var speedMul = p2 ? 0.92 : 1;
       this.timer -= dt;
 
       if (this.state === 'idle') {
@@ -301,7 +301,7 @@ window.FG = window.FG || {};
         }
         if (this.timer <= 0 && this.state === 'exposto') {
           this.state = 'idle';
-          this.timer = 1.1 * speedMul;
+          this.timer = 1.3 * speedMul;
           this.glow = 0;
           this.safe = 0.5;
         }
@@ -310,7 +310,7 @@ window.FG = window.FG || {};
         var a = FG.level.arena;
         if (this.phase === 0) {
           this.phase = 1;
-          this.timer = 1.0;
+          this.timer = 1.2;
           this.facePlayer();
         } else if (this.phase === 1) {
           this.charge = Math.min(1, this.charge + dt * 1.2);
@@ -319,20 +319,20 @@ window.FG = window.FG || {};
           if (this.timer <= 0) { this.phase = 2; this.timer = 0.7; this.facing = -1; }
         } else if (this.phase === 2) {
           var targetX = a.x + 150;
-          this.x += (targetX - this.x) * Math.min(1, dt * (p2 ? 6 : 5));
+          this.x += (targetX - this.x) * Math.min(1, dt * (p2 ? 5 : 4));
           this.charge = Math.max(0.4, this.charge - dt * 0.4);
           this.facing = -1;
           if (this.timer <= 0) { this.phase = 3; this.timer = 0.55; }
         } else if (this.phase === 3) {
           this.x += (this.homeX - this.x) * Math.min(1, dt * 4);
           this.facing = 1;
-          if (this.timer <= 0) this.expose(2.6 * speedMul);
+          if (this.timer <= 0) this.expose(3.2 * speedMul);
         }
 
       } else if (this.state === 'cuspe') {
         if (this.phase === 0) {
           this.phase = 1;
-          this.timer = 0.95;
+          this.timer = 1.15;
           this.facePlayer();
         } else if (this.phase === 1) {
           this.charge = Math.min(1, this.charge + dt * 1.3);
@@ -342,7 +342,7 @@ window.FG = window.FG || {};
               rand(-30, 30), rand(-60, -10), 0.35, 3, 'rgba(160,80,200,0.85)', 200);
           }
           if (this.timer <= 0) {
-            var n = p2 ? 4 : 3;
+            var n = p2 ? 3 : 2;
             var spawned = 0;
             for (var i = 0; i < MAXSPIT && spawned < n; i++) {
               var s = spits[i];
@@ -361,19 +361,19 @@ window.FG = window.FG || {};
           }
         } else if (this.phase === 2) {
           this.charge = Math.max(0, this.charge - dt * 2.5);
-          if (this.timer <= 0) this.expose(2.6 * speedMul);
+          if (this.timer <= 0) this.expose(3.2 * speedMul);
         }
 
       } else if (this.state === 'slam') {
         if (this.phase === 0) {
           this.phase = 1;
-          this.timer = 0.9;
+          this.timer = 1.1;
           this.facePlayer();
         } else if (this.phase === 1) {
           this.crouch = Math.min(1, this.crouch + dt * 1.5);
           this.charge = this.crouch;
           if (this.timer <= 0) {
-            this.vy = p2 ? -980 : -860;
+            this.vy = p2 ? -880 : -780;
             this.phase = 2;
             this.timer = 1.4;
             FG.audio.sfx('bossRoar');
@@ -386,7 +386,7 @@ window.FG = window.FG || {};
             this.bodyY = this.groundY;
             this.vy = 0;
             if (FG.engine.shakeCamera) FG.engine.shakeCamera(16, 0.5);
-            var wv = p2 ? 380 : 330;
+            var wv = p2 ? 300 : 250;
             for (var w = 0; w < 2; w++) {
               var wave = waves[w];
               wave.active = true;
@@ -403,13 +403,13 @@ window.FG = window.FG || {};
           }
         } else if (this.phase === 3) {
           this.bodyY = this.groundY;
-          if (this.timer <= 0) this.expose(2.6 * speedMul);
+          if (this.timer <= 0) this.expose(3.2 * speedMul);
         }
 
       } else if (this.state === 'chuva') {
         if (this.phase === 0) {
           var ar = FG.level.arena;
-          var nn = p2 ? 6 : 4;
+          var nn = p2 ? 4 : 3;
           var span = ar.w - 360;
           var spawnedS = 0;
           for (var f = 0; f < MAXSPIKE && spawnedS < nn; f++) {
@@ -422,19 +422,19 @@ window.FG = window.FG || {};
             sp.groundY = groundYAt(sp.x + sp.w / 2, 300);
             sp.y = sp.groundY - 520;
             sp.vy = 0;
-            sp.timer = 0.85 + spawnedS * (p2 ? 0.22 : 0.32);
+            sp.timer = 1.05 + spawnedS * (p2 ? 0.32 : 0.42);
             spawnedS++;
           }
           this.charge = 0.3;
           this.phase = 1;
-          this.timer = 0.85 + nn * (p2 ? 0.22 : 0.32) + 0.6;
+          this.timer = 1.05 + nn * (p2 ? 0.32 : 0.42) + 0.6;
         } else if (this.phase === 1) {
           this.charge = 0.3 + 0.15 * Math.sin(FG.engine.time * 9);
           this.x = this.homeX + Math.sin(FG.engine.time * 14) * 2;
           this.facePlayer();
           if (this.timer <= 0) {
             this.x = this.homeX;
-            this.expose(2.6 * speedMul);
+            this.expose(3.2 * speedMul);
           }
         }
       }
@@ -448,7 +448,7 @@ window.FG = window.FG || {};
           p.vx = lado * 300;
         }
       } else if (this.bent <= 0.15 && (ov(p, this.headBox) || ov(p, this.bodyBox))) {
-        p.hurt(2, this.x + this.facing * -40);
+        p.hurt(1, this.x + this.facing * -40);
       }
     },
 
@@ -488,7 +488,7 @@ window.FG = window.FG || {};
         }
       } else if (!janela && ov(p, circleRect(s.x, s.y, s.r))) {
         s.active = false;
-        p.hurt(2, s.x);
+        p.hurt(1, s.x);
       }
       if (a && (s.x < a.x - 120 || s.x > a.x + a.w + 120)) s.active = false;
     }
@@ -504,7 +504,7 @@ window.FG = window.FG || {};
         f.y += f.vy * dt;
         if (!janela && ov(p, f)) {
           f.active = false;
-          p.hurt(2, f.x + f.w / 2);
+          p.hurt(1, f.x + f.w / 2);
           continue;
         }
         if (f.y + f.h >= f.groundY) {
@@ -528,7 +528,7 @@ window.FG = window.FG || {};
       }
       if (!janela && ov(p, wave)) {
         wave.active = false;
-        p.hurt(2, wave.x + wave.w / 2);
+        p.hurt(1, wave.x + wave.w / 2);
       }
       if (a && (wave.x + wave.w < a.x - 40 || wave.x > a.x + a.w + 40)) wave.active = false;
     }
