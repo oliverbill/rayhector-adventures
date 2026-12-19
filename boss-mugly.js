@@ -273,8 +273,8 @@ window.FG = window.FG || {};
         this.glow = 0;
         this.facePlayer();
         if (this.timer <= 0) {
-          var attacks = ['investida', 'cuspe', 'slam', 'chuva'];
-          this.state = attacks[this.attackIndex % 4];
+          var attacks = ['cuspe', 'slam', 'chuva'];
+          this.state = attacks[this.attackIndex % 3];
           this.attackIndex++;
           this.phase = 0;
           this.timer = 0;
@@ -304,29 +304,6 @@ window.FG = window.FG || {};
           this.timer = 1.3 * speedMul;
           this.glow = 0;
           this.safe = 0.5;
-        }
-
-      } else if (this.state === 'investida') {
-        var a = FG.level.arena;
-        if (this.phase === 0) {
-          this.phase = 1;
-          this.timer = 1.2;
-          this.facePlayer();
-        } else if (this.phase === 1) {
-          this.charge = Math.min(1, this.charge + dt * 1.2);
-          this.crouch = this.charge;
-          this.x = this.homeX + Math.sin(FG.engine.time * 34) * 3;
-          if (this.timer <= 0) { this.phase = 2; this.timer = 0.7; this.facing = -1; }
-        } else if (this.phase === 2) {
-          var targetX = a.x + 150;
-          this.x += (targetX - this.x) * Math.min(1, dt * (p2 ? 5 : 4));
-          this.charge = Math.max(0.4, this.charge - dt * 0.4);
-          this.facing = -1;
-          if (this.timer <= 0) { this.phase = 3; this.timer = 0.55; }
-        } else if (this.phase === 3) {
-          this.x += (this.homeX - this.x) * Math.min(1, dt * 4);
-          this.facing = 1;
-          if (this.timer <= 0) this.expose(3.2 * speedMul);
         }
 
       } else if (this.state === 'cuspe') {

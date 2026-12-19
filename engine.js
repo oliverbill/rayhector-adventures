@@ -1078,7 +1078,7 @@ window.FG = window.FG || {};
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ff9060';
     ctx.font = 'bold 40px "Trebuchet MS", sans-serif';
-    ctx.fillText('a fagulha apagou…', VIEW_W / 2, VIEW_H / 2);
+    ctx.fillText('aventura interrompida', VIEW_W / 2, VIEW_H / 2);
     ctx.restore();
   }
 
@@ -1098,7 +1098,7 @@ window.FG = window.FG || {};
     ctx.fillStyle = '#ffd870';
     ctx.shadowColor = '#ff9000'; ctx.shadowBlur = 25;
     ctx.font = 'bold 46px "Trebuchet MS", sans-serif';
-    ctx.fillText('FASE COMPLETA', VIEW_W / 2, 170 + Math.sin(t * 2) * 4);
+    ctx.fillText('AVENTURA CONCLUÍDA', VIEW_W / 2, 170 + Math.sin(t * 2) * 4);
     ctx.shadowBlur = 0;
 
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
@@ -1133,7 +1133,7 @@ window.FG = window.FG || {};
     ctx.fillStyle = '#ffd870';
     ctx.shadowColor = '#ff9000'; ctx.shadowBlur = 25;
     ctx.font = 'bold 52px "Trebuchet MS", sans-serif';
-    ctx.fillText('LENDA ACESA!', VIEW_W / 2, 210 + Math.sin(t * 2) * 5);
+    ctx.fillText('AVENTURA CONCLUÍDA', VIEW_W / 2, 210 + Math.sin(t * 2) * 5);
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#fff';
     ctx.font = '26px "Trebuchet MS", sans-serif';
