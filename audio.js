@@ -319,6 +319,17 @@ window.FG = window.FG || {};
     bossSpit: function (t) {
       ruido({ t: t, dur: 0.22, vol: 0.16, ftype: 'bandpass', f0: 300, f1: 2600, q: 2 });
     },
+    // gritaria da plateia do chefão — comemoram o dano no jogador
+    crowdCheer: function (t) {
+      ruido({ t: t, dur: 0.55, vol: 0.16, ftype: 'bandpass', f0: 500, f1: 1800, q: 0.8, attack: 0.02 });
+      ruido({ t: t + 0.08, dur: 0.4, vol: 0.1, ftype: 'highpass', f0: 2200, q: 0.6 });
+      var yells = [520, 610, 470, 740, 560, 680];
+      for (var i = 0; i < yells.length; i++) {
+        tone({ t: t + i * 0.04, dur: 0.22, vol: 0.045, type: 'sawtooth',
+               freq: yells[i], freqEnd: yells[i] * 1.35,
+               filtro: { type: 'bandpass', f0: 900 } });
+      }
+    },
     // fanfarra maior de ~2s — vitória (C maior: dó–sol–dó–mi–sol agudo)
     victory: function (t) {
       var seq = [

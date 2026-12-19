@@ -68,7 +68,7 @@ const order = [
   'assets.js', 'audio.js',
   'levelkit.js', 'forest.js', 'level1.js', 'level2.js', 'level3.js',
   'obstacles.js', 'player.js', 'companion.js',
-  'crazykalimba.js', 'enemies.js', 'boss-mugly.js',
+  'crazykalimba.js', 'enemies.js', 'boss-mugly.js', 'boss-crowd.js',
   'map.js', 'engine.js', 'touch.js',
 ].filter((f) => fs.existsSync(path.join(DIR, f)));
 for (const f of order) {
@@ -169,6 +169,13 @@ const boss = FG.enemies.boss;
 if (!boss) throw new Error('Mugly não publicou em FG.enemies.boss');
 if (boss.id !== 'mugly') throw new Error('chefão errado: ' + boss.id);
 if (!boss.started) throw new Error('Mugly não disparou na arena');
+if (!FG.crowd) throw new Error('plateia do chefão não carregou');
+if (FG.crowd.count() !== 30) throw new Error('esperava 30 torcedores, veio ' + FG.crowd.count());
+FG.player.invuln = 0;
+FG.player.hurt(1, FG.player.x + 80);
+frames(2);
+if (!FG.crowd.cheering()) throw new Error('plateia não comemorou o dano no jogador');
+console.log('plateia: 30 torcedores, comemoração no dano ok');
 frames(90);
 if (!boss.active) throw new Error('Mugly não ficou ativo após a intro');
 

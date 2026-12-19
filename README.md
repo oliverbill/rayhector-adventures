@@ -47,6 +47,7 @@ Lumis amarelas valem 1; **roxas valem 2**. As duas têm orelhas de coelho, como 
 - **Lagartola, Parrotune, Sapdota, Grilotola, Abelhota**
 - **Mugly** — o dinossauro amarelo (8 de vida)
 - **Crazy Kalimba** — voa na luta e dá um soco (tecla B)
+- **Plateia do pântano** — 30 exploradores atrás da cerca, torcendo pelo chefão; comemoram quando o Heitor leva dano
 
 Os outros biomas entram depois.
 

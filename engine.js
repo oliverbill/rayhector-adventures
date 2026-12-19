@@ -281,6 +281,7 @@ window.FG = window.FG || {};
       FG.companion.rescue(FG.level.playerStart.x - 60, FG.level.playerStart.y);
     }
     if (FG.kalimba) FG.kalimba.reset(false);
+    if (FG.crowd) FG.crowd.reset();
     arenaLocked = false;
     engine.camZoom = 1; engine.camZoomTarget = 1;
     // Atalho de teste (?chefe=1): pinga o jogador em cima do gatilho do
@@ -453,6 +454,7 @@ window.FG = window.FG || {};
     syncSolids();
     FG.enemies.reset();
     if (FG.kalimba) FG.kalimba.reset(false);
+    if (FG.crowd) FG.crowd.reset();
     arenaLocked = false;
     engine.camZoom = 1; engine.camZoomTarget = 1;
     engine.setState('playing');
@@ -542,6 +544,8 @@ window.FG = window.FG || {};
       if (p.x < 0) { p.x = 0; if (p.vx < 0) p.vx = 0; }
       if (p.x + p.w > FG.level.W) { p.x = FG.level.W - p.w; if (p.vx > 0) p.vx = 0; }
 
+      if (FG.crowd) FG.crowd.update(dt);
+
       updateCamera(dt);
     } else if (engine.state === 'dead') {
       deadTimer += dt;
@@ -615,6 +619,7 @@ window.FG = window.FG || {};
 
     FG.level.drawBack(ctx, cam);
     FG.level.drawSolids(ctx, cam);
+    if (FG.crowd) FG.crowd.draw(ctx, cam);
     if (FG.obstacles) FG.obstacles.drawBehind(ctx, cam);
     FG.enemies.draw(ctx, cam);
     FG.player.draw(ctx, cam);
